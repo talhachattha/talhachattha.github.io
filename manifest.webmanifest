@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Photo location stamp",
+  "short_name": "Photo Stamp",
+  "description": "Stamp a photo with its map, address, coordinates and time.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14171a",
+  "theme_color": "#14171a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

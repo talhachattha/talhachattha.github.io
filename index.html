@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14171a">
+<title>Photo location stamp</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Photo Stamp">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Preview">
+    <label class="drop" id="drop">
+      <input type="file" id="photo" accept="image/*">
+      <canvas id="canvas" hidden></canvas>
+      <span id="empty"><strong>Choose a photo</strong><span>or take one with your camera</span></span>
+    </label>
+  </section>
+
+  <form id="form" autocomplete="off">
+    <h1>Photo location stamp</h1>
+    <button type="button" id="install" class="quiet" hidden>Install app</button>
+    <p id="ios-install" class="hint" hidden>To install, tap Share in Safari, then Add to Home Screen.</p>
+    <div class="row">
+      <label>Latitude<input id="lat" inputmode="text" placeholder="30.466913"></label>
+      <label>Longitude<input id="lng" inputmode="text" placeholder="72.450748"></label>
+    </div>
+    <button type="button" id="locate" class="quiet">Use my current location</button>
+    <p id="status" role="status">Enter a latitude and longitude. You can paste both at once.</p>
+
+    <fieldset>
+      <legend>Stamp text</legend>
+      <div class="row title">
+        <label>Place<input id="title"></label>
+        <label>Flag<input id="cc" maxlength="2" placeholder="PK" autocapitalize="characters"></label>
+      </div>
+      <label>Address<input id="address"></label>
+      <div class="row when">
+        <label>Date and time<input id="when" type="datetime-local"></label>
+        <label>GMT offset<input id="offset" placeholder="+05:00"></label>
+      </div>
+      <div class="row">
+        <label>Note<input id="note" value="Captured by GPS Map Camera"></label>
+        <label>Camera direction (°)<input id="heading" type="number" min="0" max="360" value="192"></label>
+      </div>
+    </fieldset>
+
+    <details>
+      <summary>Google Maps key</summary>
+      <label>API key<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="key-hint"></label>
+      <p id="key-hint" class="hint">Saved on this device and sent only to Google. Enable the Maps Static, Geocoding and Time Zone APIs for it.</p>
+    </details>
+
+    <div class="actions">
+      <button type="button" id="save" disabled>Save photo</button>
+      <button type="button" id="share" class="quiet" hidden>Share</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>
